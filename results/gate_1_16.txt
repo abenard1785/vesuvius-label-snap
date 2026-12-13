@@ -1,0 +1,18 @@
+points per shift: 21974; tight-wrap cut (bottom 15% spacing): 5.25 voxels
+no gate, all points          | 1vox: wrong  1.6% ok  98% | 2vox: wrong  3.6% ok  96% | 3vox: wrong  7.5% ok  93% | 4vox: wrong 15.2% ok  85%
+no gate, tight wraps         | 1vox: wrong  9.4% ok  91% | 2vox: wrong 20.6% ok  79% | 3vox: wrong 28.7% ok  71% | 4vox: wrong 46.2% ok  54%
+gate 5vox ratio>=0.5, all    | 1vox: wrong  1.0% ok  99% | 2vox: wrong  2.3% ok  98% | 3vox: wrong  6.0% ok  94% | 4vox: wrong 13.0% ok  87%
+   same gate, tight wraps    | 1vox: wrong  7.4% ok  93% | 2vox: wrong 18.1% ok  82% | 3vox: wrong 29.6% ok  70% | 4vox: wrong 48.0% ok  52%
+   1vox flagged 6.5% (tight 73.2%); 2vox flagged 6.5% (tight 72.9%)
+gate 5vox ratio>=0.7, all    | 1vox: wrong  1.2% ok  99% | 2vox: wrong  2.9% ok  97% | 3vox: wrong  6.6% ok  93% | 4vox: wrong 13.8% ok  86%
+   same gate, tight wraps    | 1vox: wrong  9.3% ok  91% | 2vox: wrong 20.5% ok  80% | 3vox: wrong 29.9% ok  70% | 4vox: wrong 47.1% ok  53%
+   1vox flagged 4.2% (tight 47.3%); 2vox flagged 4.2% (tight 47.4%)
+margin gate >= 1vox, all     | 1vox: wrong  1.3% ok  99% | 2vox: wrong  3.3% ok  97% | 3vox: wrong  7.0% ok  93% | 4vox: wrong 14.5% ok  85%
+   same gate, tight wraps    | 1vox: wrong  8.6% ok  91% | 2vox: wrong 19.4% ok  80% | 3vox: wrong 27.6% ok  72% | 4vox: wrong 45.7% ok  54%
+   1vox flagged 0.5% (tight 2.4%); 2vox flagged 0.8% (tight 4.3%)
+margin gate >= 2vox, all     | 1vox: wrong  1.2% ok  99% | 2vox: wrong  3.0% ok  97% | 3vox: wrong  6.6% ok  93% | 4vox: wrong 14.1% ok  86%
+   same gate, tight wraps    | 1vox: wrong  7.9% ok  92% | 2vox: wrong 18.7% ok  81% | 3vox: wrong 27.1% ok  73% | 4vox: wrong 45.9% ok  54%
+   1vox flagged 1.0% (tight 6.2%); 2vox flagged 1.3% (tight 8.5%)
+margin gate >= 3vox, all     | 1vox: wrong  1.0% ok  99% | 2vox: wrong  2.7% ok  97% | 3vox: wrong  6.2% ok  94% | 4vox: wrong 13.7% ok  86%
+   same gate, tight wraps    | 1vox: wrong  6.8% ok  93% | 2vox: wrong 17.2% ok  83% | 3vox: wrong 25.6% ok  74% | 4vox: wrong 45.9% ok  54%
+   1vox flagged 1.8% (tight 13.4%); 2vox flagged 2.1% (tight 15.6%)
