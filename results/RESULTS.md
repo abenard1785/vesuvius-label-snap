@@ -10,7 +10,7 @@ which the tool never saw. Raw numbers: eval_heldout_results.json. Script: tests/
 | mean CT brightness under the label (fraction of the crop's 99th percentile) | 0.552 | 0.590 |
 - Better on every one of the 40 crops for both measures. Relative drop in labels on empty space: 15%.
 - Label volume changes by +0.35% on average (largest 0.69%), so labels keep their thickness.
-- Where each label voxel ended up: 17% already on the sheet, 33% moved (29% on their own evidence, 4% following
+- Where each label voxel ended up: 17% already on the sheet, 29% moved (of which 4% moved by following
   their neighbors), 12% flagged as needing a move over the cap, 39% flagged as no clear sheet in the CT,
   3% flagged as two sheets too close to tell apart. So about half the label is left for a person to check.
 - About 50 seconds per crop on one CPU core.

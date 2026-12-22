@@ -1,4 +1,5 @@
 numpy
 scipy
 tifffile
+zarr  # only for .zarr inputs and outputs
 matplotlib  # only for make_figure.py

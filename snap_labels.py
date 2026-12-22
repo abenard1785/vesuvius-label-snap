@@ -12,6 +12,7 @@ never changed.
 
 Usage:
   python snap_labels.py image.tif label.tif out_label.tif [--flags flags.tif] [--report report.json]
+  Inputs and outputs may be TIFF files or Zarr / OME-Zarr stores (paths ending in .zarr).
 """
 import argparse, json, time
 import numpy as np, tifffile
@@ -176,6 +177,27 @@ def snap_labels(I, L, max_shift=2.0, prom_pct=40, smooth_sigma=3.0, min_support=
     return out, F, rep
 
 
+def load(path):
+    """Read a 3D array from a TIFF or a Zarr / OME-Zarr store (first scale level if it is a group)."""
+    if path.rstrip("/").endswith(".zarr"):
+        import zarr
+        z = zarr.open(path, mode="r")
+        if hasattr(z, "array_keys"):                      # group: take the first (finest) level
+            z = z[sorted(z.array_keys())[0]]
+        return np.asarray(z[:])
+    return tifffile.imread(path)
+
+
+def save(path, arr):
+    """Write a 3D array as TIFF, or as a Zarr array if the path ends in .zarr."""
+    if path.rstrip("/").endswith(".zarr"):
+        import zarr
+        z = zarr.open(path, mode="w", shape=arr.shape, chunks=(64, 64, 64), dtype=arr.dtype)
+        z[:] = arr
+    else:
+        tifffile.imwrite(path, arr, compression="zlib")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("image"); ap.add_argument("label"); ap.add_argument("out")
@@ -188,10 +210,10 @@ def main():
     ap.add_argument("--close-gap", type=float, default=5.0)
     ap.add_argument("--close-ratio", type=float, default=0.5)
     a = ap.parse_args()
-    out, F, rep = snap_labels(tifffile.imread(a.image), tifffile.imread(a.label), a.max_shift, a.prom_pct, a.smooth_sigma,
+    out, F, rep = snap_labels(load(a.image), load(a.label), a.max_shift, a.prom_pct, a.smooth_sigma,
                               gap_frac=a.gap_frac, close_gap=a.close_gap, close_ratio=a.close_ratio)
-    tifffile.imwrite(a.out, out, compression="zlib")
-    if a.flags: tifffile.imwrite(a.flags, F, compression="zlib")
+    save(a.out, out)
+    if a.flags: save(a.flags, F)
     if a.report: json.dump(rep, open(a.report, "w"), indent=2)
 
 

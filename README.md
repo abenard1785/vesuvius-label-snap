@@ -30,7 +30,8 @@ and writes a review mask for everything it will not touch.
 python snap_labels.py image.tif label.tif snapped_label.tif --flags flags.tif --report report.json
 python make_figure.py image.tif label.tif snapped_label.tif flags.tif figure.png [z]
 ```
-Needs numpy, scipy and tifffile. About 40 seconds per 320^3 crop on one CPU core, no GPU.
+Needs numpy, scipy and tifffile (plus zarr for .zarr paths). Inputs and outputs can be TIFF files or Zarr /
+OME-Zarr stores. About 40 seconds per 320^3 crop on one CPU core, no GPU.
 Label values follow the challenge data: 1 = surface, 0 = background, 2 = unlabeled.
 
 ## How it was tested
@@ -58,5 +59,16 @@ Red is the original label, green the snapped label. Colors in the right panel sh
 - `results/`: written results and raw numbers
 - `figures/`: example pictures
 
+## How it relates to other shared tools
+The 2026 open problems page names label snapping as a proposed direction for label quality. Other community
+tools repair traced meshes or segments (for example winding repair and segment surface refinement) or audit
+published predictions. We did not find one that snaps voxel training labels onto the sheet and writes a review
+mask, but we have not run a side by side comparison with those tools.
+
+## Data
+All tests use the public `surfaces/kaggle` crops from the Vesuvius Challenge (scrollprize.org/data), licensed
+CC BY-NC 4.0. The pictures in `figures/` show that CT data, so they stay under CC BY-NC 4.0 and are not covered
+by this repository's MIT license. If you use the data, cite the dataset as scrollprize.org/data asks.
+
 ## License
-MIT, see LICENSE.
+Code: MIT, see LICENSE. Figures: CC BY-NC 4.0, as above.
